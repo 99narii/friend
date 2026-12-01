@@ -145,6 +145,25 @@ export function HeroSection() {
             <p className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-normal leading-relaxed" style={{ color: '#FFD700' }}>
               {renderAnimatedText("전 지역 30분 내 긴급 출동 서비스", 1.0)}
             </p>
+
+            {/* 출장비 0원 / 미해결시 0원 강조 배지 */}
+            <div className="pt-2 md:pt-4">
+              <div
+                className="zero-badge"
+                style={{
+                  animation: animationTriggered
+                    ? "badgeStamp 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 1.9s forwards, badgePulse 1.6s ease-in-out 2.8s infinite"
+                    : "none",
+                  opacity: 0,
+                }}
+              >
+                <span className="zero-badge-label">출장비</span>
+                <strong className="zero-badge-amount">0원!</strong>
+                <span className="zero-badge-divider" aria-hidden="true" />
+                <span className="zero-badge-label">미해결시</span>
+                <strong className="zero-badge-amount">0원!</strong>
+              </div>
+            </div>
           </div>
 
           {/* Slide indicators */}
@@ -192,6 +211,115 @@ export function HeroSection() {
           100% {
             opacity: 1;
             transform: scale(1) translateY(0);
+          }
+        }
+
+        .zero-badge {
+          position: relative;
+          overflow: hidden;
+          display: inline-flex;
+          align-items: baseline;
+          gap: 0.4em;
+          padding: 0.45em 1.1em;
+          border: 2px solid #ffd700;
+          border-radius: 9999px;
+          background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+          box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.35);
+          font-size: 1rem;
+          line-height: 1.2;
+          white-space: nowrap;
+        }
+
+        .zero-badge-divider {
+          align-self: center;
+          width: 2px;
+          height: 1.1em;
+          margin: 0 0.3em;
+          background: rgba(255, 215, 0, 0.7);
+          border-radius: 1px;
+        }
+
+        @media (min-width: 400px) {
+          .zero-badge { font-size: 1.15rem; }
+        }
+
+        @media (min-width: 768px) {
+          .zero-badge { font-size: 1.5rem; }
+        }
+
+        @media (min-width: 1280px) {
+          .zero-badge { font-size: 1.9rem; }
+        }
+
+        .zero-badge-label {
+          color: #ffffff;
+          font-weight: 700;
+        }
+
+        .zero-badge-amount {
+          color: #ffd700;
+          font-size: 1.35em;
+          font-weight: 900;
+          text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 반짝이는 빛 지나가는 효과 */
+        .zero-badge::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -75%;
+          width: 50%;
+          height: 100%;
+          background: linear-gradient(
+            120deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.55) 50%,
+            transparent 100%
+          );
+          transform: skewX(-20deg);
+          animation: badgeShine 2.8s ease-in-out 2.6s infinite;
+        }
+
+        @keyframes badgeStamp {
+          0% {
+            opacity: 0;
+            transform: scale(2.2) rotate(-8deg);
+          }
+          60% {
+            opacity: 1;
+            transform: scale(0.9) rotate(2deg);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+          }
+        }
+
+        @keyframes badgePulse {
+          0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.35);
+          }
+          50% {
+            transform: scale(1.07);
+            box-shadow: 0 0 0 10px rgba(255, 215, 0, 0), 0 8px 28px rgba(59, 130, 246, 0.7);
+          }
+        }
+
+        @keyframes badgeShine {
+          0% { left: -75%; }
+          40%, 100% { left: 125%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .zero-badge {
+            animation: none !important;
+            opacity: 1 !important;
+          }
+          .zero-badge::after {
+            animation: none;
+            display: none;
           }
         }
 
