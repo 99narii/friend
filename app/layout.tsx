@@ -30,6 +30,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* JSON-LD 구조화 데이터 */}
         <JsonLdSchemas />
+
+        {/* Danggeun Market Code */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+  (function (w, d) {
+    if (w.karrotPixel) return;
+    var k = { stub: true, queue: [] };
+    k.init = function () { k.queue.push(['init', arguments, Date.now()]); };
+    k.track = function () { k.queue.push(['track', arguments, Date.now()]); };
+    w.karrotPixel = k;
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://karrot-pixel.business.daangn.com/karrot-pixel.js';
+    var f = d.getElementsByTagName('script')[0];
+    f && f.parentNode ? f.parentNode.insertBefore(s, f) : d.head.appendChild(s);
+  })(window, document);
+  window.karrotPixel.init('1796032557726862001');
+  window.karrotPixel.track('ViewPage');
+`,
+          }}
+        />
+        {/* End Danggeun Market Code */}
       </head>
       <body className="min-h-full flex flex-col">
         {children}
